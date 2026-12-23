@@ -1,0 +1,26 @@
+package com.swbasmx.mogmocompose.ui.viewmodel
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.viewModelScope
+import com.swbasmx.mogmocompose.data.Repository
+import com.swbasmx.mogmocompose.model.Account
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
+
+class HomeViewModel(private val repository: Repository) : ViewModel() {
+    val accounts: StateFlow<List<Account>> =
+        repository.accounts().stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
+
+    companion object {
+        fun factory(repository: Repository): ViewModelProvider.Factory =
+            object : ViewModelProvider.Factory {
+                @Suppress("UNCHECKED_CAST")
+                override fun <T : ViewModel> create(modelClass: Class<T>): T {
+                    return HomeViewModel(repository) as T
+                }
+            }
+    }
+}
