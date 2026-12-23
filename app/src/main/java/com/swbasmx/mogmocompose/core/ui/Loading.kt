@@ -20,9 +20,9 @@ fun Loading() {
 @Composable
 fun ErrorState(message: String, onRetry: () -> Unit) {
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-        androidx.compose.material3.Column(horizontalAlignment = Alignment.CenterHorizontally) {
+        androidx.compose.foundation.layout.Column(horizontalAlignment = Alignment.CenterHorizontally) {
             androidx.compose.material3.Text(message, color = androidx.compose.material3.MaterialTheme.colorScheme.error)
-            androidx.compose.material3.Spacer(Modifier.height(8.dp))
+            androidx.compose.foundation.layout.Spacer(Modifier.height(8.dp))
             androidx.compose.material3.Button(onClick = onRetry) { androidx.compose.material3.Text("Reintentar") }
         }
     }
