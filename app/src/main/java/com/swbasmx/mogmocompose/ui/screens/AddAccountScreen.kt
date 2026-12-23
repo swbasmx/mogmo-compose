@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
@@ -25,6 +26,7 @@ import androidx.compose.ui.unit.dp
 import com.swbasmx.mogmocompose.model.AccountType
 import com.swbasmx.mogmocompose.ui.viewmodel.AddAccountViewModel
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AddAccountScreen(viewModel: AddAccountViewModel, onDone: () -> Unit) {
     var name by remember { mutableStateOf("") }
