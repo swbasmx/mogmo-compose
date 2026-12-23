@@ -12,12 +12,23 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalView
 import com.swbasmx.mogmocompose.core.theme.Shapes
 import androidx.core.view.WindowCompat
 
-private val LightScheme = lightColorScheme(primary = Purple40, secondary = PurpleGrey40, tertiary = Pink40)
-private val DarkScheme = darkColorScheme(primary = Purple80, secondary = PurpleGrey80, tertiary = Pink80)
+private val LightScheme = lightColorScheme(
+    primary = ExpressivePrimary,
+    secondary = ExpressiveSecondary,
+    tertiary = ExpressiveTertiary,
+    error = ExpressiveError
+)
+private val DarkScheme = darkColorScheme(
+    primary = Purple80,
+    secondary = PurpleGrey80,
+    tertiary = Pink80,
+    error = Color(0xFFF2B8B5)
+)
 
 @Composable
 fun MogmoTheme(darkTheme: Boolean = isSystemInDarkTheme(), dynamicColor: Boolean = true, content: @Composable () -> Unit) {
