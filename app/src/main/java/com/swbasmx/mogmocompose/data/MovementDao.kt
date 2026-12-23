@@ -14,4 +14,7 @@ interface MovementDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insert(movement: Movement): Long
+
+    @Query("SELECT COALESCE(SUM(amountCents), 0) FROM movements WHERE accountId = :accountId")
+    fun sumByAccount(accountId: Long): Flow<Long>
 }

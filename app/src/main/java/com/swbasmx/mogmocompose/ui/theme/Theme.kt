@@ -13,6 +13,7 @@ import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
+import com.swbasmx.mogmocompose.core.theme.Shapes
 import androidx.core.view.WindowCompat
 
 private val LightScheme = lightColorScheme(primary = Purple40, secondary = PurpleGrey40, tertiary = Pink40)
@@ -37,5 +38,5 @@ fun MogmoTheme(darkTheme: Boolean = isSystemInDarkTheme(), dynamicColor: Boolean
             WindowCompat.getInsetsController(window, view).isAppearanceLightStatusBars = !darkTheme
         }
     }
-    MaterialTheme(colorScheme = scheme, typography = Typography, content = content)
+    MaterialTheme(colorScheme = scheme, typography = Typography, shapes = Shapes, content = content)
 }

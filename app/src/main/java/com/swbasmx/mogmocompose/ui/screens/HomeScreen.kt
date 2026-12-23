@@ -13,6 +13,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -21,16 +22,21 @@ import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.swbasmx.mogmocompose.core.ui.EmptyState
 import com.swbasmx.mogmocompose.model.Account
 import com.swbasmx.mogmocompose.ui.viewmodel.HomeViewModel
 import com.swbasmx.mogmocompose.util.Money
@@ -44,6 +50,8 @@ fun HomeScreen(
     onSettings: () -> Unit
 ) {
     val accounts by viewModel.accounts.collectAsState()
+    var query by remember { mutableStateOf("") }
+    val filtered = accounts.filter { it.name.contains(query, ignoreCase = true) }
 
     Scaffold(
         topBar = {
@@ -56,21 +64,30 @@ fun HomeScreen(
             FloatingActionButton(onClick = onAddAccount) { Icon(Icons.Default.Add, "Añadir cuenta") }
         }
     ) { padding ->
-        if (accounts.isEmpty()) {
-            Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.Center) {
-                Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text("Sin cuentas aún", style = MaterialTheme.typography.titleMedium)
-                    Spacer(Modifier.height(8.dp))
-                    Text("Pulsa + para crear tu primera cuenta.", style = MaterialTheme.typography.bodyMedium)
-                }
-            }
-        } else {
-            LazyColumn(
-                modifier = Modifier.fillMaxSize().padding(padding).padding(16.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-                items(accounts, key = { it.id }) { account ->
-                    AccountCard(account = account, onClick = { onAccountClick(account.id) })
+        Column(Modifier.fillMaxSize().padding(padding)) {
+            OutlinedTextField(
+                value = query,
+                onValueChange = { query = it },
+                label = { Text("Buscar cuenta") },
+                leadingIcon = { Icon(Icons.Default.Search, null) },
+                modifier = Modifier.fillMaxWidth().padding(16.dp)
+            )
+            if (filtered.isEmpty()) {
+                EmptyState(
+                    title = if (accounts.isEmpty()) "Sin cuentas aún" else "Sin resultados",
+                    description = if (accounts.isEmpty()) "Pulsa + para crear tu primera cuenta." else "Prueba otra búsqueda.",
+                    actionLabel = if (accounts.isEmpty()) "Añadir cuenta" else null,
+                    onAction = if (accounts.isEmpty()) onAddAccount else null
+                )
+            } else {
+                LazyColumn(
+                    modifier = Modifier.fillMaxSize().padding(horizontal = 16.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    items(filtered, key = { it.id }) { account ->
+                        AccountCard(account = account, viewModel = viewModel, onClick = { onAccountClick(account.id) })
+                    }
+                    item { Spacer(Modifier.height(80.dp)) }
                 }
             }
         }
@@ -78,7 +95,8 @@ fun HomeScreen(
 }
 
 @Composable
-fun AccountCard(account: Account, onClick: () -> Unit) {
+fun AccountCard(account: Account, viewModel: HomeViewModel, onClick: () -> Unit) {
+    val sum by viewModel.movementSum(account.id).collectAsState(initial = 0L)
     Card(
         onClick = onClick,
         modifier = Modifier.fillMaxWidth(),
@@ -90,7 +108,7 @@ fun AccountCard(account: Account, onClick: () -> Unit) {
                 Text(account.type.name, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             Text(
-                text = Money.formatCents(account.initialAmountCents),
+                text = Money.formatCents(account.initialAmountCents + sum),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold
             )

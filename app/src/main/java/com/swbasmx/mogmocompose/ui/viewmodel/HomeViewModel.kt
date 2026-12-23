@@ -14,6 +14,8 @@ class HomeViewModel(private val repository: Repository) : ViewModel() {
     val accounts: StateFlow<List<Account>> =
         repository.accounts().stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
 
+    fun movementSum(accountId: Long) = repository.movementSum(accountId)
+
     companion object {
         fun factory(repository: Repository): ViewModelProvider.Factory =
             object : ViewModelProvider.Factory {

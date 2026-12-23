@@ -33,7 +33,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.swbasmx.mogmocompose.model.Movement
 import com.swbasmx.mogmocompose.ui.viewmodel.AccountDetailViewModel
-import com.swbasmx.mogmocompose.util.Money
+import com.swbasmx.mogmocompose.core.money.Money
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

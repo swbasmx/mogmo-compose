@@ -15,5 +15,6 @@ class Repository(
     suspend fun deleteAccount(account: Account) = accountDao.delete(account)
 
     fun movements(accountId: Long): Flow<List<Movement>> = movementDao.getByAccount(accountId)
+    fun movementSum(accountId: Long): Flow<Long> = movementDao.sumByAccount(accountId)
     suspend fun addMovement(movement: Movement): Long = movementDao.insert(movement)
 }
